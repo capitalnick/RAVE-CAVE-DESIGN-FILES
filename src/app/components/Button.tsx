@@ -166,6 +166,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={isDisabled}
+        aria-disabled={isDisabled}
         className={cn(baseStyles, sizingStyles, variantStyles, className)}
         {...props}
       >

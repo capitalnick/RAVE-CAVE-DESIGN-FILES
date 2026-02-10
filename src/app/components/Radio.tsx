@@ -7,37 +7,45 @@ function cn(...inputs: ClassValue[]) {
 }
 
 export type RadioState = 'Unselected' | 'Selected' | 'Disabled';
+export type Platform = 'Mobile' | 'Desktop';
 
 export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> {
   variant?: RadioState;
+  platform?: Platform;
   label?: string;
 }
 
 export const Radio: React.FC<RadioProps> = ({
   variant = 'Unselected',
+  platform = 'Mobile',
   label,
   className,
   ...props
 }) => {
   const isSelected = variant === 'Selected';
   const isDisabled = variant === 'Disabled';
+  const isMobile = platform === 'Mobile';
+
+  const outerSize = isMobile ? "w-[18px] h-[18px]" : "w-4 h-4";
+  const innerSize = isMobile ? "w-[10px] h-[10px]" : "w-2 h-2";
 
   return (
     <label className={cn("inline-flex items-center gap-3 cursor-pointer select-none", isDisabled && "cursor-not-allowed")}>
-      <div 
+      <div
         className={cn(
-          "w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center transition-all duration-150",
+          "rounded-full border-[1.5px] flex items-center justify-center transition-all duration-150",
+          outerSize,
           !isSelected && "bg-white border-[var(--rc-border-subtle)]",
           isSelected && "bg-white border-[var(--rc-accent-pink)]",
-          isDisabled && "bg-[#F5F5F5] border-[#D4D4D4]"
+          isDisabled && "bg-[var(--rc-disabled-bg)] border-[var(--rc-disabled-border)]"
         )}
       >
         {isSelected && (
-          <div className={cn("w-2.5 h-2.5 rounded-full bg-[var(--rc-accent-pink)]", isDisabled && "bg-[#A3A3A3]")} />
+          <div className={cn("rounded-full bg-[var(--rc-accent-pink)]", innerSize, isDisabled && "bg-[var(--rc-disabled-text)]")} />
         )}
       </div>
       {label && (
-        <span className={cn("text-[15px] font-['Instrument_Sans']", isDisabled ? "text-[#A3A3A3]" : "text-[var(--rc-ink-primary)]")}>
+        <span className={cn("text-[15px] font-['Instrument_Sans']", isDisabled ? "text-[var(--rc-disabled-text)]" : "text-[var(--rc-ink-primary)]")}>
           {label}
         </span>
       )}

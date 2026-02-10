@@ -59,7 +59,7 @@
   --rc-button-icon-gap: 8px;
   --rc-button-icon-size-mobile: 20px;
   /* RAVE CAVE INPUT VARIABLES */
-  --rc-input-bg: #FFFFFF;
+  --rc-input-bg: #ECEFF1;
   --rc-input-border: #E5E0D5;
   --rc-input-border-error: #FF6A4D;
   --rc-input-placeholder: #A3A3A3;
@@ -80,6 +80,54 @@
   --rc-status-error: #FF6A4D;
   --rc-status-neutral: #737373;
   
+  /* ACCENT — ACID */
+  --rc-accent-acid: #C7FF00;
+  --rc-accent-acid-dark: #9FCC00;
+
+  /* SURFACES — MISSING */
+  --rc-surface-primary: #FFFCEB;
+  --rc-surface-recessed: #ECEFF1;
+
+  /* INK — MISSING */
+  --rc-ink-secondary: #2A2A2A;
+  --rc-ink-tertiary: #6B6B6B;
+
+  /* BORDER — MISSING */
+  --rc-border-emphasis: #0A0A0A;
+
+  /* DISABLED STATE TOKENS */
+  --rc-disabled-bg: #F5F5F5;
+  --rc-disabled-border: #D4D4D4;
+  --rc-disabled-text: #A3A3A3;
+
+  /* SWITCH TOKENS */
+  --rc-switch-track-off: #E5E0D5;
+  --rc-switch-track-disabled: #F5F5F5;
+  --rc-switch-thumb: #FFFFFF;
+  --rc-switch-thumb-disabled: #FAFAFA;
+
+  /* MATURITY CHIP TOKENS */
+  --rc-maturity-drink-now-bg: #C7FF00;
+  --rc-maturity-drink-now-text: #0A0A0A;
+  --rc-maturity-hold-bg: #0A0A0A;
+  --rc-maturity-hold-text: #C7FF00;
+  --rc-maturity-past-peak-bg: #FF6A4D;
+  --rc-maturity-past-peak-text: #FFFFFF;
+
+  /* BADGE TOKENS */
+  --rc-badge-rating-bg: #0A0A0A;
+  --rc-badge-rating-text: #FFFFFF;
+  --rc-badge-neutral-bg: var(--rc-surface-secondary);
+  --rc-badge-neutral-text: var(--rc-ink-tertiary);
+  --rc-badge-accent-bg: rgba(255, 0, 110, 0.08);
+  --rc-badge-accent-text: #FF006E;
+  --rc-badge-success-bg: rgba(199, 255, 0, 0.15);
+  --rc-badge-success-text: #2D6A00;
+  --rc-badge-warning-bg: #FFFBEB;
+  --rc-badge-warning-text: #92400E;
+  --rc-badge-error-bg: rgba(255, 106, 77, 0.1);
+  --rc-badge-error-text: #B91C1C;
+
   /* SELECTION TOKENS */
   --rc-selection-bg: #FDF2F8;
   --rc-selection-border: #FF006E;
@@ -183,6 +231,12 @@
   --color-rc-surface: var(--rc-surface-elevated);
   --color-rc-border: var(--rc-border-subtle);
   --color-rc-ink: var(--rc-ink-primary);
+
+  --color-rc-acid: var(--rc-accent-acid);
+  --color-rc-surface-primary: var(--rc-surface-primary);
+  --color-rc-surface-recessed: var(--rc-surface-recessed);
+  --color-rc-ink-secondary: var(--rc-ink-secondary);
+  --color-rc-ink-tertiary: var(--rc-ink-tertiary);
 
   --shadow-rc-pink-glow: 0 2px 8px rgba(255, 0, 110, 0.25);
   --shadow-rc-focus-pink: 0 0 0 3px rgba(255, 0, 110, 0.15);
