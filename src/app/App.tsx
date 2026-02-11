@@ -264,14 +264,6 @@ const WineDetailScreen: React.FC = () => {
 
 // --- Desktop Workspace Component ---
 const DesktopWorkspace: React.FC = () => {
-  const FILTER_CHIPS = [
-    { label: 'ALL (47)', id: 'all' },
-    { label: 'RED (28)', id: 'red' },
-    { label: 'WHITE (12)', id: 'white' },
-    { label: 'ROSÉ (4)', id: 'rose' },
-    { label: 'SPARKLING (3)', id: 'sparkling' }
-  ];
-
   const WINES = [
     {
       id: '1',
@@ -385,41 +377,24 @@ const DesktopWorkspace: React.FC = () => {
 
       {/* Column 2: Main Content Area */}
       <div className="flex-1 h-full bg-[var(--rc-surface-tertiary)] flex flex-col overflow-hidden min-w-0">
-        {/* Top Bar (56px) */}
-        <div className="h-[56px] px-12 bg-[var(--rc-surface-primary)] border-b border-[var(--rc-border-subtle)] flex items-center justify-between shrink-0 z-[30]">
+        {/* Top Bar (80px) */}
+        <div className="h-[80px] px-12 bg-[var(--rc-surface-primary)] border-b border-[var(--rc-border-subtle)] flex items-center justify-between shrink-0 z-[30]">
           <h2 className="text-[32px] font-[var(--rc-font-display)] font-black uppercase tracking-tight text-[var(--rc-ink-primary)]">CELLAR</h2>
-          <div className="flex items-center gap-2">
-            <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors">
+          <div className="flex items-center gap-4">
+            <button className="w-12 h-12 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors">
               <Search className="w-8 h-8" strokeWidth={1.5} />
             </button>
-            <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors">
+            <button className="w-12 h-12 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors">
               <SlidersHorizontal className="w-8 h-8" strokeWidth={1.5} />
             </button>
-            <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors">
+            <button className="w-12 h-12 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors">
               <Filter className="w-8 h-8" strokeWidth={1.5} />
             </button>
           </div>
         </div>
 
         {/* Scroll Content Area */}
-        <div className="flex-1 overflow-y-auto scrollbar-hide pb-12">
-          {/* Filter Chip Bar (Wrapped Row) */}
-          <div className="px-12 py-6 flex flex-wrap gap-2">
-            {FILTER_CHIPS.map((chip, idx) => (
-              <button
-                key={chip.id}
-                className={cn(
-                  "h-[32px] px-[var(--rc-space-xl)] rounded-full border transition-all duration-200 uppercase text-[var(--rc-type-label)] font-[var(--rc-font-mono)] tracking-[0.08em] whitespace-nowrap",
-                  idx === 0 
-                    ? "bg-[var(--rc-ink-primary)] text-[var(--rc-surface-primary)] border-transparent font-bold"
-                    : "bg-[var(--rc-surface-primary)] text-[var(--rc-ink-primary)] border-[var(--rc-border-subtle)] hover:bg-[var(--rc-surface-secondary)]"
-                )}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-
+        <div className="flex-1 overflow-y-auto scrollbar-hide pb-12 pt-8">
           {/* Grid Area */}
           <div className="px-12 grid grid-cols-3 gap-[var(--rc-space-2xl)]">
             {WINES.map((wine) => (
@@ -542,14 +517,6 @@ const CellarGridScreen: React.FC = () => {
     return () => el.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const FILTER_CHIPS = [
-    { label: 'ALL (47)', id: 'all' },
-    { label: 'RED (28)', id: 'red' },
-    { label: 'WHITE (12)', id: 'white' },
-    { label: 'ROSÉ (4)', id: 'rose' },
-    { label: 'SPARKLING (3)', id: 'sparkling' }
-  ];
-
   const WINES = [
     {
       id: '1',
@@ -623,8 +590,8 @@ const CellarGridScreen: React.FC = () => {
       {/* Header */}
       <motion.header 
         className={cn(
-          "sticky top-0 h-[44px] flex items-center justify-between px-[var(--rc-space-xl)] z-[30] transition-all duration-300",
-          scrolled ? "bg-[var(--rc-surface-primary)]/85 backdrop-blur-md shadow-sm" : "bg-transparent"
+          "sticky top-0 h-[64px] flex items-center justify-between px-6 z-[30] transition-all duration-300",
+          scrolled ? "bg-[var(--rc-surface-primary)]/85 backdrop-blur-md shadow-sm border-b border-[var(--rc-border-subtle)]" : "bg-transparent"
         )}
       >
         <div className="flex items-center gap-[var(--rc-space-md)]">
@@ -640,18 +607,18 @@ const CellarGridScreen: React.FC = () => {
           </motion.h1>
         </div>
 
-        <div className="flex items-center gap-[var(--rc-space-sm)]">
-          <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
-            <Search className="w-6 h-6" strokeWidth={1.5} />
+        <div className="flex items-center gap-1">
+          <button className="w-10 h-10 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
+            <Search className="w-5 h-5" strokeWidth={1.5} />
           </button>
-          <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
-            <Filter className="w-6 h-6" strokeWidth={1.5} />
+          <button className="w-10 h-10 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
+            <Filter className="w-5 h-5" strokeWidth={1.5} />
           </button>
-          <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
-            <SlidersHorizontal className="w-6 h-6" strokeWidth={1.5} />
+          <button className="w-10 h-10 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
+            <SlidersHorizontal className="w-5 h-5" strokeWidth={1.5} />
           </button>
-          <button className="w-11 h-11 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
-            <Settings className="w-6 h-6" strokeWidth={1.5} />
+          <button className="w-10 h-10 flex items-center justify-center text-[var(--rc-ink-tertiary)] hover:text-[var(--rc-ink-primary)] transition-colors active:scale-95">
+            <Settings className="w-5 h-5" strokeWidth={1.5} />
           </button>
         </div>
       </motion.header>
@@ -661,29 +628,6 @@ const CellarGridScreen: React.FC = () => {
         ref={containerRef}
         className="flex-1 overflow-y-auto scrollbar-hide pb-[88px]"
       >
-        {/* Filter Chip Bar */}
-        <div className={cn(
-          "sticky top-0 z-[20] flex items-center h-[48px] overflow-x-auto scrollbar-hide bg-[var(--rc-surface-tertiary)] transition-colors duration-300",
-          scrolled && "bg-[var(--rc-surface-primary)]/85 backdrop-blur-md"
-        )}>
-          <div className="flex items-center gap-[var(--rc-space-md)] px-[var(--rc-space-xl)] whitespace-nowrap">
-            {FILTER_CHIPS.map((chip, idx) => (
-              <button
-                key={chip.id}
-                className={cn(
-                  "h-[32px] px-[var(--rc-space-lg)] rounded-full border transition-all duration-200 uppercase text-[var(--rc-type-label)] font-[var(--rc-font-mono)] tracking-[0.08em]",
-                  idx === 0 
-                    ? "bg-[var(--rc-ink-primary)] text-[var(--rc-surface-primary)] border-transparent font-bold"
-                    : "bg-[var(--rc-surface-primary)] text-[var(--rc-ink-primary)] border-[var(--rc-border-subtle)]"
-                )}
-              >
-                {chip.label}
-              </button>
-            ))}
-            <div className="w-4 shrink-0" />
-          </div>
-        </div>
-
         {/* Grid Area */}
         <div className="px-[var(--rc-space-xl)] mt-[var(--rc-space-lg)] grid grid-cols-2 gap-[var(--rc-space-lg)]">
           {WINES.map((wine) => (
