@@ -1,10 +1,5 @@
-import React, { useId } from 'react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import React from 'react';
+import { cn } from '@/lib/utils';
 
 export interface FieldProps {
   labelText: string;
@@ -12,8 +7,8 @@ export interface FieldProps {
   errorText?: string;
   showHelper?: boolean;
   showError?: boolean;
+  children: React.ReactNode;
   id?: string;
-  children: React.ReactNode; // This serves as the InputSwap slot
   className?: string;
 }
 
@@ -23,49 +18,47 @@ export const Field: React.FC<FieldProps> = ({
   errorText = "Validation error",
   showHelper = true,
   showError = false,
-  id: providedId,
   children,
+  id: providedId,
   className,
 }) => {
-  const autoId = useId();
-  const fieldId = providedId || autoId;
+  const generatedId = React.useId();
+  const id = providedId || generatedId;
 
-  // Behaviour rules:
-  // Helper and Error never show at the same time.
-  // When ShowError = true: Helper text is hidden, Error text becomes visible.
   const isErrorVisible = showError;
   const isHelperVisible = showHelper && !showError;
 
-  return (
-    /* Field (Auto Layout – Vertical) */
-    <div className={cn("flex flex-col w-full gap-[8px] h-fit", className)}>
+  // Clone children to inject id and externalField prop
+  const childrenWithProps = React.Children.map(children, child => {
+    if (React.isValidElement(child)) {
+      return React.cloneElement(child as React.ReactElement<any>, { 
+        id, 
+        externalField: true,
+        state: isErrorVisible ? 'Error' : child.props.state 
+      });
+    }
+    return child;
+  });
 
-      {/* Label (Text) */}
-      <label htmlFor={fieldId} className="font-['Instrument_Sans'] text-[14px] font-semibold text-[var(--rc-ink-primary)] select-none">
+  return (
+    <div className={cn("flex flex-col w-full gap-[var(--rc-space-md,8px)] h-fit", className)}>
+      <label 
+        htmlFor={id}
+        className="font-['Instrument_Sans'] text-[14px] font-semibold text-[var(--rc-ink-primary)] select-none"
+      >
         {labelText}
       </label>
 
-      {/* Input slot — pass id and suppressHelper to child Input */}
       <div className="w-full">
-        {React.Children.map(children, (child) => {
-          if (React.isValidElement(child)) {
-            return React.cloneElement(child as React.ReactElement<any>, {
-              id: fieldId,
-              suppressHelper: true,
-            });
-          }
-          return child;
-        })}
+        {childrenWithProps}
       </div>
 
-      {/* Helper text (Text) */}
       {isHelperVisible && (
         <span className="font-['Instrument_Sans'] text-[13px] text-[var(--rc-ink-ghost)]">
           {helperText}
         </span>
       )}
 
-      {/* Error text (Text) */}
       {isErrorVisible && (
         <span className="font-['Instrument_Sans'] text-[13px] text-[var(--rc-accent-coral)] font-medium">
           {errorText}
@@ -74,5 +67,3 @@ export const Field: React.FC<FieldProps> = ({
     </div>
   );
 };
-
-Field.displayName = 'Field';
