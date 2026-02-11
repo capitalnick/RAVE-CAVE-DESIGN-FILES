@@ -216,6 +216,33 @@
   --rc-card-shadow-raised:     var(--rc-shadow-card);
   --rc-card-shadow-hover:      var(--rc-shadow-elevated);
 
+  /* Wine Card */
+  --rc-card-image-radius:       var(--rc-radius-sm);       /* 6px */
+  --rc-card-strip-width:        3px;
+  --rc-card-strip-width-hover:  4px;
+  --rc-card-gap-image-to-data:  var(--rc-space-md);        /* 8px */
+  --rc-card-gap-text-lines:     var(--rc-space-sm);        /* 4px */
+
+  /* Maturity chip */
+  --rc-chip-maturity-height:    24px;
+  --rc-chip-maturity-radius:    var(--rc-radius-lg);       /* 12px */
+  --rc-chip-maturity-padding-h: var(--rc-space-lg);        /* 12px */
+
+  --rc-chip-drink-now-bg:       var(--rc-accent-acid);
+  --rc-chip-drink-now-text:     var(--rc-ink-primary);
+  --rc-chip-hold-bg:            var(--rc-ink-primary);
+  --rc-chip-hold-text:          var(--rc-accent-acid);
+  --rc-chip-past-peak-bg:       var(--rc-accent-coral);
+  --rc-chip-past-peak-text:     var(--rc-ink-on-accent);
+
+  /* Compatibility with existing Chip.tsx if needed */
+  --rc-maturity-drink-now-bg:   var(--rc-chip-drink-now-bg);
+  --rc-maturity-drink-now-text: var(--rc-chip-drink-now-text);
+  --rc-maturity-hold-bg:        var(--rc-chip-hold-bg);
+  --rc-maturity-hold-text:      var(--rc-chip-hold-text);
+  --rc-maturity-past-peak-bg:   var(--rc-chip-past-peak-bg);
+  --rc-maturity-past-peak-text: var(--rc-chip-past-peak-text);
+
   /* Row layout */
   --rc-row-min-height:         48px;
   --rc-row-padding-h:          var(--rc-space-xl);            /* 16px */

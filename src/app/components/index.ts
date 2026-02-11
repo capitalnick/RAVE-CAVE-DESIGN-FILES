@@ -19,4 +19,5 @@ export { IconLabel } from './IconLabel';
 export { Toast, RCToaster, showToast } from './Toast';
 export { InlineMessage } from './InlineMessage';
 export { Heading, Body, Caption, MonoLabel } from './typography';
+export { WineCard } from './WineCard';
 export * from './loading';
